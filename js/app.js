@@ -429,7 +429,7 @@
     } else {
       const letters = q.type === 'term' ? Array.from(new Set(((q.expected || '') + (q.prefix || '')).match(/[a-z]/g) || [])).sort() : [];
       const keys = q.type === 'term'
-        ? letters.concat(['²', '³', '(', ')', '+', '−', '·'])
+        ? letters.concat(['²', '³', '^', '(', ')', '+', '−', '·'])
         : ['−', ','];
       // „4a − 2b = 2 · (“ → Zeile darüber „4a − 2b =“, direkt vor dem Eingabefeld „2 · (“
       const cut = q.prefix ? q.prefix.lastIndexOf('= ') : -1;
@@ -495,6 +495,7 @@
 
   function solutionHtml(q) {
     if (q.type === 'num') return `<span class="m">${M.fmtNum(q.answer).replace('-', '−')}</span>`;
+    if (q.type === 'term' && q.solution) return `<span class="m">${q.solution}</span>`;
     if (q.type === 'term') {
       const sol = q.simplified ? M.simplify(q.expected) : M.pretty(q.expected);
       return `<span class="m">${q.prefix ? q.prefix + sol + (q.suffix || '') : sol}</span>`;
@@ -648,7 +649,9 @@
       }
       ok = Math.abs(parseFloat(norm) - q.answer) < 1e-6;
     } else {
-      const r = M.checkTerm(val, q.expected, { simplified: q.simplified });
+      // Mehrere richtige Lösungen möglich (q.accept), z. B. +20ab und −20ab
+      let r = M.checkTerm(val, q.expected, { simplified: q.simplified, factored: q.factored });
+      for (const alt of q.accept || []) if (r.status === 'wrong') r = M.checkTerm(val, alt, { simplified: q.simplified, factored: q.factored });
       if (r.status === 'error') {
         FX.shake(input); S.play('almost');
         feedback('info', '🤔 ' + r.msg);

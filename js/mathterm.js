@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
 
-  const SUP_IN = { '²': 2, '³': 3 };
+  const SUP_OUT_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   const SUP_OUT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   const EPS = 1e-9;
 
@@ -45,7 +45,12 @@
       }
       if (/[a-zA-Z]/.test(c)) { toks.push({ t: 'var', v: c.toLowerCase() }); i++; continue; }
       if ('+-*/^()'.includes(c)) { toks.push({ t: 'op', v: c }); i++; continue; }
-      if (c in SUP_IN) { toks.push({ t: 'sup', v: SUP_IN[c] }); i++; continue; }
+      if (SUP_OUT_DIGITS.includes(c)) {
+        // hochgestellte Ziffern, auch mehrstellig: x⁴, a¹⁰
+        let j = i, v = '';
+        while (j < s.length && SUP_OUT_DIGITS.includes(s[j])) { v += SUP_OUT_DIGITS.indexOf(s[j]); j++; }
+        toks.push({ t: 'sup', v: +v }); i = j; continue;
+      }
       throw new MathError('Das Zeichen „' + c + '“ kenne ich nicht.');
     }
     return toks;
@@ -338,7 +343,12 @@
     }
     const Q = toPoly(parse(expected));
     if (!polyEqual(P, Q)) return { status: 'wrong' };
-    if (opts.simplified) {
+    if (opts.factored) {
+      // Faktorisieren: Das Ergebnis muss ein Produkt (oder eine Potenz) sein, keine Summe
+      let n = ast;
+      while (n.t === 'neg') n = n.a;
+      if (n.t !== '*' && n.t !== '^') return { status: 'almost', msg: 'Schreibe das Ergebnis als Produkt mit Klammern, z. B. (x + 3)² oder (a + b)(a − b).' };
+    } else if (opts.simplified) {
       const s = simplifiedCheck(ast, P);
       if (!s.ok) return { status: 'almost', msg: s.reason };
     }

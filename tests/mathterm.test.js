@@ -29,6 +29,17 @@ eq(st('x2', '2x'), 'error', 'number after variable');
 eq(st('-(-3a+2b)+4a', '7a-2b'), 'ok', 'minus bracket');
 eq(st('−a·b', '-ab', { simplified: true }), 'ok', 'negative product');
 
+// Factored form (binomische Formeln rückwärts)
+eq(st('(x+3)^2', 'x^2+6x+9', { factored: true }), 'ok', 'factored square');
+eq(st('(x+3)(x+3)', 'x^2+6x+9', { factored: true }), 'ok', 'factored product');
+eq(st('x^2+6x+9', 'x^2+6x+9', { factored: true }), 'almost', 'expanded is not factored');
+eq(st('(2a-3b)(2a+3b)', '4a^2-9b^2', { factored: true }), 'ok', 'difference of squares');
+eq(st('-(x-1)^2', '-x^2+2x-1', { factored: true }), 'ok', 'negative factored');
+eq(st('(x+2)^2', 'x^2+6x+9', { factored: true }), 'wrong', 'wrong factorisation');
+eq(st('(a+b)^3', 'a^3+3a^2b+3ab^2+b^3'), 'ok', 'pascal cube');
+eq(st('a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴', '(a+b)^4', { simplified: true }), 'ok', 'superscript 4');
+eq(st('x¹⁰', 'x^10'), 'ok', 'multi-digit superscript');
+
 // Formatting
 eq(M.simplify('3a + 5b - a + 2b'), '2a + 7b', 'format sum');
 eq(M.simplify('(x+2)(x-3)'), 'x² − x − 6', 'format binomial');

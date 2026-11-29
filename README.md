@@ -1,12 +1,13 @@
 # learnStuff – Lern-Apps 🧮🔬
 
-Drei Lern-Apps mit gemeinsamer Technik, gemeinsamen Credits und einem gemeinsamen Avatar:
+Vier Lern-Apps mit gemeinsamer Technik, gemeinsamen Credits und einem gemeinsamen Avatar:
 
 | App | Fach | Adresse |
 |---|---|---|
 | **TermQuest** 🧮 | Mathe: Selbstdiagnosebogen „Terme II“ | `/` |
 | **ZellQuest** 🔬 | Bio 8: Checkliste Klassenarbeit „Zellen“ | `/bio/` |
 | **ArguQuest** ✍️ | Deutsch: Thesen, Argumente, Zitiertechnik | `/deutsch/` |
+| **TermQuest II** 📈 | Mathe 8b: Selbstdiagnosebogen „Terme II und (lineare) Funktionen“ | `/funktionen/` |
 
 # TermQuest 🧮 – Terme II
 
@@ -113,6 +114,27 @@ Material: 12 Streitfragen mit je 3 Pro- und 3 Contra-Argumenten (jeweils mit Bel
 **Schreibaufgaben** (neuer Fragetyp `write`) werden nicht automatisch bewertet: Das Kind vergleicht
 selbst mit Kriterien und Musterlösungen (Selbstkontrolle) und kann – falls eingerichtet – Claude um Feedback bitten.
 
+# TermQuest II 📈 – Terme & Funktionen
+
+Zum Selbstdiagnosebogen **„Terme II und (lineare) Funktionen“** (Klasse 8b), ein Thema pro Zeile des Bogens
+plus die Wiederholungsthemen (Bruchrechnung, rationale Zahlen, Quadratzahlen, Gleichungen):
+
+| # | Thema | Üben |
+|---|---|---|
+| 1 | Terme vereinfachen | Aufgaben aus TermQuest (wiederverwendet) |
+| 2 | Binomische Formeln | ausmultiplizieren, **faktorisieren** (muss ein Produkt sein), Formel erkennen, typische Fehler |
+| 3 | Klammerterme umformen | gemischte Terme wie 3x − 4(3x + 2), (x + 2)² − (x − 1)(x + 1) |
+| 4 | Quadratische Ergänzung | fehlende Zahl, fehlendes Glied (±2ab beide richtig) |
+| 5 | Pascal’sches Dreieck | Lücke füllen, (a ± b)ⁿ, Koeffizienten |
+| 6 | Änderungsrate | Differenzenquotient aus Punkten, aus Graph, im Sachzusammenhang |
+| 7 | Term aufstellen | Anfangsbestand + Änderungsrate · x (Kerze, Handytarif, Tank …) |
+| 8 | Funktion oder nicht? | Wertetabelle, Pfeildiagramm, Graph (Senkrechten-Test), Alltag |
+| 9 | Wiederholung | Brüche, rationale Zahlen, Quadratzahlen, Gleichungen |
+
+Neu im gemeinsamen Kern: Term-Aufgaben mit `factored: true` (Ergebnis muss ein Produkt sein),
+`accept: […]` (mehrere richtige Lösungen) und `solution` (angezeigte Lösung). Der Parser versteht jetzt alle
+hochgestellten Ziffern (a⁴, x¹⁰), die Tastatur hat eine ^-Taste.
+
 ## Aufbau (alle Apps)
 
 `js/app.js` ist die gemeinsame Lern-App (Navigation, Quiz mit allen Fragetypen, Shop, Chat).
@@ -156,9 +178,11 @@ node tests/mathterm.test.js     # Parser & Prüfung
 node tests/generators.test.js   # erzeugt 15.000+ Aufgaben und prüft, dass jede Musterlösung akzeptiert wird
 node tests/bio.test.js          # erzeugt 18.000+ Bio-Aufgaben und prüft sie
 node tests/deutsch.test.js      # prüft jede Zitat-Angabe gegen den Text und erzeugt 19.000+ Deutsch-Aufgaben
+node tests/funktionen.test.js   # erzeugt 16.000+ Aufgaben und rechnet Brüche, Gleichungen, Änderungsraten nach
 # Browser-Test (beide Apps): Server starten, dann
 python3 -m http.server 8765 &
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/bio/
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/deutsch/
+NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/funktionen/
 ```

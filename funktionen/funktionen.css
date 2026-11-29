@@ -1,0 +1,33 @@
+/* TermQuest II – Ergänzungen zum gemeinsamen Stil */
+body.funktionen { background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%) fixed; --accent: #2563eb; }
+body.funktionen .logo b { color: #2563eb; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: start; }
+.two-col .c { text-align: center; font-weight: 700; margin: 4px 0 0; }
+/* Koordinatensystem */
+.plot { display: block; width: 100%; max-width: 340px; margin: 6px auto; background: #fff; border-radius: 14px; }
+.pg { stroke: #e5e7eb; stroke-width: 1; }
+.pa { stroke: #475569; stroke-width: 1.6; }
+.pt { font: 600 11px var(--font-body); fill: #64748b; text-anchor: middle; }
+.pt.axl { font-weight: 800; font-size: 13px; fill: #1e293b; }
+.pf { fill: none; stroke: #2563eb; stroke-width: 3; stroke-linecap: round; }
+.pp { fill: #e11d48; stroke: #fff; stroke-width: 2; }
+.plab { font: 800 13px var(--font-body); fill: #be123c; }
+.ptri { fill: none; stroke: #f59e0b; stroke-width: 2.5; stroke-dasharray: 6 4; }
+.psec { stroke: #e11d48; stroke-width: 2.5; }
+/* Pfeildiagramm */
+.arrows { display: block; width: 100%; max-width: 320px; margin: 6px auto; }
+.aset { fill: #f5f3ff; stroke: #a78bfa; stroke-width: 2; }
+.atit { font: 800 15px var(--font-head); fill: #5b21b6; text-anchor: middle; }
+.ael { font: 800 16px var(--font-body); fill: #1e1b4b; text-anchor: middle; }
+.arr { stroke: #7c3aed; stroke-width: 2.2; }
+/* Pascal'sches Dreieck */
+.pascal { text-align: center; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.prow { display: flex; justify-content: center; gap: 6px; margin: 3px 0; position: relative; }
+.prow span:not(.pn), .phole { min-width: 34px; padding: 4px 0; border-radius: 10px; background: #fef3c7; font-weight: 800; }
+.phole { background: #e11d48; color: #fff; animation: pulse 1.4s infinite; }
+.pn { position: absolute; left: 0; font-size: .75rem; color: var(--ink-soft); padding-top: 6px; }
+.wtab td, .wtab th { text-align: center; }
+.wtab th { width: 3em; }
+.steps-out { margin-top: 8px; }
+.binom-demo .row-btns, .qe-demo .row-btns { margin: 8px 0; }
+@media (max-width: 640px) { .pn { display: none; } .prow span:not(.pn), .phole { min-width: 28px; } }

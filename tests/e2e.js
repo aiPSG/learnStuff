@@ -67,7 +67,7 @@ const ROUNDS = +(process.argv[4] || 2);
     const q = await page.evaluate(() => {
       const q = window.LearnApp.currentQuestion();
       return { type: q.type, correct: q.correct, answer: q.answer, expected: q.expected, simplified: q.simplified, n: (q.options || q.items || []).length,
-        sol: q.type === 'term' ? (q.simplified ? MathTerm.simplify(q.expected) : q.expected) : null,
+        sol: q.type === 'term' ? (q.factored ? q.expected : q.simplified ? MathTerm.simplify(q.expected) : q.expected) : null,
         parts: q.type === 'hotspot' ? [...new Set([...document.querySelectorAll('.hotspot [data-part]')].map((e) => e.dataset.part))] : null };
     });
     if (q.type === 'mc') {

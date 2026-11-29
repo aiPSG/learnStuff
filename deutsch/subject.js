@@ -26,7 +26,7 @@ window.Subject = {
   },
   extraHome: [{ href: '#/p/glossar', label: '📖 Glossar' }],
   pages: { glossar: window.DeTopics.glossaryPage },
-  otherApps: [{ href: '../', label: '🧮 Mathe: TermQuest' }, { href: '../bio/', label: '🔬 Bio: ZellQuest' }],
+  otherApps: [{ href: '../', label: '🧮 Mathe: TermQuest' }, { href: '../bio/', label: '🔬 Bio: ZellQuest' }, { href: '../funktionen/', label: '📈 Mathe: TermQuest II – Funktionen' }],
   tutor: {
     faq: window.DeTopics.FAQ,
     tagline: 'Dein KI-Deutsch-Tutor – gibt Tipps und Feedback, verrät aber keine Lösungen, solange du die Aufgabe bearbeitest.',

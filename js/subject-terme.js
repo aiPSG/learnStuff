@@ -24,6 +24,6 @@ window.Subject = {
     9: 'Tipp: Jeder mit jedem – und am Ende gleichartige Terme zusammenfassen.',
     10: 'Tipp: Fläche = Länge · Breite. Zusammengesetzte Seiten gehören in Klammern.',
   },
-  otherApps: [{ href: 'bio/', label: '🔬 Biologie: ZellQuest – Zellen & Mikroskop' }, { href: 'deutsch/', label: '✍️ Deutsch: ArguQuest – Thesen & Zitate' }],
+  otherApps: [{ href: 'bio/', label: '🔬 Biologie: ZellQuest – Zellen & Mikroskop' }, { href: 'deutsch/', label: '✍️ Deutsch: ArguQuest – Thesen & Zitate' }, { href: 'funktionen/', label: '📈 Mathe: TermQuest II – Funktionen' }],
   // Tutor nutzt seine eingebauten Mathe-Vorgaben (js/tutor.js)
 };
