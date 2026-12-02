@@ -407,6 +407,23 @@
         FX.pop(b);
       }));
       check.addEventListener('click', checkMulti);
+    } else if (q.type === 'sliders') {
+      // Interaktive Zeichnung: Schieberegler verändern das Bild live (z. B. eine Schmelz-Siedekurve)
+      qz.vals = q.sliders.map((sl) => (sl.start != null ? sl.start : sl.min));
+      ans.innerHTML = `<div class="sl-view">${q.render(qz.vals)}</div>
+        <div class="sl-list" data-silent>${q.sliders.map((sl, i) => `<label class="sl-row"><span>${sl.label}: <b class="sl-val">${fmtSlider(qz.vals[i], sl)}</b></span>
+          <input type="range" class="sl-in" data-i="${i}" min="${sl.min}" max="${sl.max}" step="${sl.step || 1}" value="${qz.vals[i]}" aria-label="${sl.label}"></label>`).join('')}</div>`;
+      ans.querySelectorAll('.sl-in').forEach((inp) => inp.addEventListener('input', () => {
+        const i = +inp.dataset.i;
+        qz.vals[i] = +inp.value;
+        inp.parentElement.querySelector('.sl-val').textContent = fmtSlider(qz.vals[i], q.sliders[i]);
+        ans.querySelector('.sl-view').innerHTML = q.render(qz.vals);
+        S.play('tick');
+      }));
+      check.addEventListener('click', () => {
+        const ok = q.sliders.every((sl, i) => Math.abs(qz.vals[i] - sl.answer) <= (sl.tol || 0));
+        judge(ok, check);
+      });
     } else if (q.type === 'write') {
       ans.innerHTML = `<textarea id="q-write" class="q-write" rows="4" placeholder="${q.placeholder || 'Schreibe hier deine Antwort …'}" aria-label="Deine Antwort"></textarea>
         <div class="write-meta"><span class="wc">0 Wörter</span><span>✍️ Selbstkontrolle: Danach vergleichst du mit Kriterien und Musterlösungen.</span></div>
@@ -502,6 +519,7 @@
     }
     if (q.type === 'hotspot') return `<b>${q.answerLabel}</b> (grün markiert)`;
     if (q.type === 'multi') return q.correct.map((i) => q.options[i]).join(' · ');
+    if (q.type === 'sliders') return `${q.solutionText || ''}<div class="sl-view">${q.render(q.sliders.map((sl) => sl.answer))}</div>`;
     if (q.type === 'write') return `<ul class="order-solution">${q.models.map((x) => `<li>${x}</li>`).join('')}</ul>`;
     if (q.type === 'order') return `<ol class="order-solution">${q.items.map((x) => `<li>${x}</li>`).join('')}</ol>`;
     return q.options[q.correct];
@@ -565,6 +583,8 @@
     const ok = picked.length === q.correct.length && q.correct.every((c) => picked.includes(c));
     judge(ok, document.getElementById('q-check'));
   }
+
+  const fmtSlider = (v, sl) => M.fmtNum(v).replace('-', '−') + (sl.unit ? ' ' + sl.unit : '');
 
   // Schreibaufgabe: nach dem Schreiben mit Kriterien und Musterlösungen selbst vergleichen
   function showSelfCheck() {

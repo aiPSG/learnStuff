@@ -1,6 +1,6 @@
 # learnStuff – Lern-Apps 🧮🔬
 
-Vier Lern-Apps mit gemeinsamer Technik, gemeinsamen Credits und einem gemeinsamen Avatar:
+Fünf Lern-Apps mit gemeinsamer Technik, gemeinsamen Credits und einem gemeinsamen Avatar:
 
 | App | Fach | Adresse |
 |---|---|---|
@@ -8,6 +8,7 @@ Vier Lern-Apps mit gemeinsamer Technik, gemeinsamen Credits und einem gemeinsame
 | **ZellQuest** 🔬 | Bio 8: Checkliste Klassenarbeit „Zellen“ | `/bio/` |
 | **ArguQuest** ✍️ | Deutsch: Thesen, Argumente, Zitiertechnik | `/deutsch/` |
 | **TermQuest II** 📈 | Mathe 8b: Selbstdiagnosebogen „Terme II und (lineare) Funktionen“ | `/funktionen/` |
+| **ChemQuest** 🧪 | Chemie 8: Checkliste zur 1. Klassenarbeit | `/chemie/` |
 
 # TermQuest 🧮 – Terme II
 
@@ -135,6 +136,25 @@ Neu im gemeinsamen Kern: Term-Aufgaben mit `factored: true` (Ergebnis muss ein P
 `accept: […]` (mehrere richtige Lösungen) und `solution` (angezeigte Lösung). Der Parser versteht jetzt alle
 hochgestellten Ziffern (a⁴, x¹⁰), die Tastatur hat eine ^-Taste.
 
+# ChemQuest 🧪 – Teilchen & Aggregatzustände
+
+Zur **Checkliste zur 1. Klassenarbeit Chemie 8**, ein Thema pro Zeile, Selbsteinschätzung mit 😀 😐 ☹️:
+
+| # | Thema | Üben |
+|---|---|---|
+| 1 | Sicherheit im Chemieraum | Fehler erkennen, echte Regeln wählen, Sicherheitseinrichtungen und -zeichen |
+| 2 | Gefahrensymbole | alle 9 GHS-Piktogramme: Bedeutung, Name, Symbol wählen; **Labormemory** |
+| 3 | Teilchenmodell | Kernaussagen, typische Fehlvorstellungen |
+| 4 | Aggregatzustände & Übergänge | Übergänge benennen, Pfeil im Diagramm antippen, Alltagsbeispiele, Energie |
+| 5 | Zustände im Teilchenmodell | **bewegte** Teilchenbilder zuordnen, Gefäß antippen |
+| 6 | Phänomene erklären | Luftballon mit Alkohol, Diffusion, Ausdehnung … mit Erklärung schreiben |
+| 7 | Schmelz-Siedekurve lesen | Temperaturen ablesen, Abschnitt antippen, Zustand bei einer Temperatur |
+| 8 | Schmelz-Siedekurve zeichnen | Kurve mit **Schiebereglern** einstellen (neuer Fragetyp `sliders`), passende Kurve wählen |
+| 9 | Stoffeigenschaften | Eigenschaft zum Versuch, Steckbrief-Rätsel, Eigenschaften aller Metalle |
+
+Die Gefahrenpiktogramme sind vereinfacht nachgezeichnet. Die Sicherheitsregeln sind allgemein üblich –
+mit dem Arbeitsblatt „Sicherheitsbestimmungen“ der Schule abgleichen.
+
 ## Aufbau (alle Apps)
 
 `js/app.js` ist die gemeinsame Lern-App (Navigation, Quiz mit allen Fragetypen, Shop, Chat).
@@ -150,7 +170,7 @@ js/subject-terme.js  Fach-Konfiguration TermQuest
 ```
 
 Fragetypen: Auswahl (`mc`), Zahl (`num`), Term (`term`), Diagramm antippen (`hotspot`),
-Mehrfachauswahl (`multi`), Reihenfolge (`order`), Schreibaufgabe mit Selbstkontrolle (`write`).
+Mehrfachauswahl (`multi`), Reihenfolge (`order`), Schreibaufgabe mit Selbstkontrolle (`write`), Schieberegler-Zeichnung (`sliders`).
 Gemeinsam genutzt: `js/glossary.js` (Glossar-Seite für jedes Fach).
 
 ## Aufbau TermQuest
@@ -179,10 +199,12 @@ node tests/generators.test.js   # erzeugt 15.000+ Aufgaben und prüft, dass jede
 node tests/bio.test.js          # erzeugt 18.000+ Bio-Aufgaben und prüft sie
 node tests/deutsch.test.js      # prüft jede Zitat-Angabe gegen den Text und erzeugt 19.000+ Deutsch-Aufgaben
 node tests/funktionen.test.js   # erzeugt 16.000+ Aufgaben und rechnet Brüche, Gleichungen, Änderungsraten nach
+node tests/chemie.test.js       # erzeugt 14.000+ Chemie-Aufgaben, prüft Stoffdaten und dass Teilchen sich nie überlappen
 # Browser-Test (beide Apps): Server starten, dann
 python3 -m http.server 8765 &
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/bio/
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/deutsch/
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/funktionen/
+NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/chemie/
 ```

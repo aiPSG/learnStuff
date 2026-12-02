@@ -90,6 +90,16 @@ const ROUNDS = +(process.argv[4] || 2);
       for (const i of (pick.length ? pick : [0])) await page.click(`.options.multi .opt[data-i="${i}"]`);
       await page.click('#q-check');
       if (!correct) await page.click('#q-check');
+    } else if (q.type === 'sliders') {
+      await page.evaluate((correct) => {
+        const q = window.LearnApp.currentQuestion();
+        document.querySelectorAll('.sl-in').forEach((inp, i) => {
+          inp.value = correct ? q.sliders[i].answer : (q.sliders[i].answer === q.sliders[i].min ? q.sliders[i].max : q.sliders[i].min);
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      }, correct);
+      await page.click('#q-check');
+      if (!correct) { await page.waitForTimeout(100); await page.click('#q-check'); }
     } else if (q.type === 'write') {
       await page.fill('#q-write', 'Das ist meine eigene Antwort mit genug Wörtern, damit sie zählt und geprüft werden kann, auch bei längeren Aufgaben zum Schreiben hier. These, Argument, Beleg und eine Schlussfolgerung gehören in einen guten Absatz, deshalb schreibe ich hier noch etwas mehr dazu.');
       await page.click('#q-check');

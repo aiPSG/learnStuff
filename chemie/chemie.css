@@ -1,0 +1,76 @@
+/* ChemQuest – Ergänzungen zum gemeinsamen Stil */
+body.chemie { background: linear-gradient(160deg, #f0fdfa 0%, #f0f9ff 50%, #fdf4ff 100%) fixed; --accent: #0d9488; }
+body.chemie .logo b { color: #0d9488; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.info-box { background: #fff7ed; border-radius: 16px; padding: 12px 14px; text-align: center; }
+.info-box.cold { background: #eff6ff; }
+.info-box b { font-family: var(--font-head); font-size: 1.1rem; }
+.info-box p { margin: 4px 0; color: var(--ink-soft); }
+.explore-info { margin-top: 10px; background: #fffbeb; border-radius: 14px; padding: 10px 14px; }
+
+/* Gefahrenpiktogramme */
+.ghs { display: block; }
+.ghs-wrap { display: flex; justify-content: center; margin: 6px 0; }
+.ghs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; }
+.ghs-card { display: flex; flex-direction: column; align-items: center; text-align: center; background: #fff; border-radius: 14px; padding: 8px; box-shadow: var(--shadow); }
+.ghs-card b { font-size: .88rem; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; max-width: 100%; }
+.ghs-card small { color: var(--ink-soft); font-size: .75rem; }
+.options.svg .opt-body .ghs { margin: 0 auto; }
+.fig-note { text-align: center; font-size: .8rem; color: var(--ink-soft); }
+
+/* Teilchenmodell mit Bewegung */
+.ptbox { display: block; width: 100%; max-width: 150px; margin: 4px auto; }
+.three-states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.three-states small { display: block; color: var(--ink-soft); font-size: .8rem; }
+.pt { transform-box: fill-box; transform-origin: center; }
+.pt-s { animation: vib .35s ease-in-out infinite alternate; }
+.pt-l { animation: slide 1.6s ease-in-out infinite alternate; }
+.pt-g { animation: fly 1.1s ease-in-out infinite alternate; }
+.thermo-view .pt { animation-duration: var(--speed, 1s); }
+@keyframes vib { from { transform: translate(-1px, 0); } to { transform: translate(1.2px, .6px); } }
+@keyframes slide { 0% { transform: translate(-3px, 1px); } 50% { transform: translate(2px, -2px); } 100% { transform: translate(3px, 2px); } }
+@keyframes fly { 0% { transform: translate(-10px, 8px); } 50% { transform: translate(9px, -10px); } 100% { transform: translate(-6px, -4px); } }
+.thermo { text-align: center; }
+.thermo-view .ptbox { max-width: 190px; }
+.hs-states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hs-states > div { border-radius: 14px; padding: 4px; cursor: pointer; transition: background .15s; }
+.hs-states > div:hover { background: #fef3c7; }
+.hs-states > div.hs-right, .hs-states > div.hs-reveal { background: var(--good-bg); box-shadow: 0 0 0 3px #22c55e; filter: none; }
+.hs-states > div.hs-wrong { background: var(--bad-bg); box-shadow: 0 0 0 3px #ef4444; filter: none; }
+
+/* Übergänge */
+.statediag { display: block; width: 100%; max-width: 420px; margin: 6px auto; }
+.st rect { fill: #f0fdfa; stroke: #0d9488; stroke-width: 2.5; }
+.st text { font: 800 16px var(--font-body); fill: #134e4a; text-anchor: middle; }
+.tr-line { stroke: #475569; stroke-width: 3; }
+.hit-line { stroke: transparent; stroke-width: 18; }
+.tr-lab { font: 700 12.5px var(--font-body); fill: #334155; text-anchor: middle; }
+.tr { cursor: pointer; }
+.tr.hs-right .tr-line, .tr.hs-reveal .tr-line { stroke: #16a34a; stroke-width: 5; }
+.tr.hs-wrong .tr-line { stroke: #dc2626; stroke-width: 5; }
+
+/* Schmelz-Siedekurve */
+.curve { display: block; width: 100%; max-width: 440px; margin: 6px auto; background: #fff; border-radius: 14px; }
+.options.svg .curve { max-width: 260px; }
+.cg { stroke: #e5e7eb; stroke-width: 1; }
+.ca { stroke: #334155; stroke-width: 2; }
+.ct { font: 600 11px var(--font-body); fill: #475569; text-anchor: end; }
+.cl { font: 700 12px var(--font-body); fill: #334155; text-anchor: middle; }
+.cpath { fill: none; stroke: #0d9488; stroke-width: 4; stroke-linecap: round; }
+.cletter { font: 800 14px var(--font-head); fill: #be123c; text-anchor: middle; }
+.cmark { stroke: #e11d48; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.hit-stroke { fill: none; stroke: transparent; stroke-width: 10; }
+.hit-stroke.wide { stroke-width: 22; }
+.cseg[data-part] { cursor: pointer; }
+.cseg.hs-right .cpath, .cseg.hs-reveal .cpath { stroke: #16a34a; stroke-width: 7; }
+.cseg.hs-wrong .cpath { stroke: #dc2626; stroke-width: 7; }
+
+/* Labormemory */
+.mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mem-card { aspect-ratio: 1; border: 0; border-radius: 14px; background: #0d9488; color: #fff; font: 800 1.6rem var(--font-head); cursor: pointer; padding: 4px; display: grid; place-items: center; box-shadow: var(--shadow); transition: transform .2s; }
+.mem-card .mem-front { display: none; font-size: .78rem; color: var(--ink); line-height: 1.15; }
+.mem-card.open { background: #fff; transform: rotateY(360deg); }
+.mem-card.open .mem-back { display: none; }
+.mem-card.open .mem-front { display: grid; place-items: center; }
+.mem-card.done { background: var(--good-bg); box-shadow: 0 0 0 3px #22c55e; }
+@media (max-width: 640px) { .mem-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; } .mem-card .mem-front { font-size: .66rem; } .three-states small { display: none; } }

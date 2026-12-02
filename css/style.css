@@ -515,6 +515,13 @@ dialog#settings::backdrop { background: rgba(30, 27, 75, .45); }
 .lined .no { flex: none; width: 1.6em; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; font-size: .85rem; padding-top: 2px; }
 .lined-title { font-weight: 800; margin-bottom: 4px; }
 
+/* Schieberegler-Aufgabe (interaktive Zeichnung) */
+.sl-view { max-width: 520px; margin: 0 auto; }
+.sl-list { display: grid; gap: 10px; max-width: 520px; margin: 12px auto 0; }
+.sl-row { display: grid; gap: 4px; font-weight: 700; }
+.sl-row input { width: 100%; accent-color: var(--c); height: 32px; }
+.sl-val { color: var(--c); }
+
 /* Handy */
 @media (max-width: 640px) {
   body { font-size: 16px; }
