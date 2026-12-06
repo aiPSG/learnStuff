@@ -27,7 +27,7 @@ window.Subject = {
   },
   extraHome: [{ href: '#/p/glossar', label: '📖 Glossar' }],
   pages: { glossar: window.ChemTopics.glossaryPage },
-  otherApps: [{ href: '../', label: '🧮 TermQuest' }, { href: '../funktionen/', label: '📈 TermQuest II' }, { href: '../bio/', label: '🔬 ZellQuest' }, { href: '../deutsch/', label: '✍️ ArguQuest' }],
+  otherApps: [{ href: '../', label: '🧮 TermQuest' }, { href: '../funktionen/', label: '📈 TermQuest II' }, { href: '../bio/', label: '🔬 ZellQuest' }, { href: '../deutsch/', label: '✍️ ArguQuest' }, { href: '../franzoesisch/', label: '🥐 FrancoQuest' }],
   tutor: {
     faq: window.ChemTopics.FAQ,
     tagline: 'Dein KI-Chemie-Tutor – gibt Tipps, aber verrät keine Lösungen, solange du die Aufgabe bearbeitest.',

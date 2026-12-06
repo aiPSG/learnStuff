@@ -522,6 +522,11 @@ dialog#settings::backdrop { background: rgba(30, 27, 75, .45); }
 .sl-row input { width: 100%; accent-color: var(--c); height: 32px; }
 .sl-val { color: var(--c); }
 
+/* Fremdsprache: Text-Antworten und Vorlese-Knöpfe */
+.q-input.txt { text-align: left; font-size: 1.25rem; max-width: 560px; }
+.say { border: 0; background: #e0f2fe; border-radius: 999px; width: 30px; height: 30px; cursor: pointer; font-size: .95rem; vertical-align: middle; margin-left: 4px; }
+.say:hover { background: #bae6fd; }
+
 /* Handy */
 @media (max-width: 640px) {
   body { font-size: 16px; }

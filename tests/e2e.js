@@ -90,6 +90,11 @@ const ROUNDS = +(process.argv[4] || 2);
       for (const i of (pick.length ? pick : [0])) await page.click(`.options.multi .opt[data-i="${i}"]`);
       await page.click('#q-check');
       if (!correct) await page.click('#q-check');
+    } else if (q.type === 'text') {
+      const ans = await page.evaluate(() => window.LearnApp.currentQuestion().answers[0]);
+      await page.fill('#q-input', correct ? ans : 'zzz');
+      await page.keyboard.press('Enter');
+      if (!correct) { await page.fill('#q-input', 'yyy'); await page.click('#q-check'); }
     } else if (q.type === 'sliders') {
       await page.evaluate((correct) => {
         const q = window.LearnApp.currentQuestion();

@@ -9,6 +9,7 @@ Fünf Lern-Apps mit gemeinsamer Technik, gemeinsamen Credits und einem gemeinsam
 | **ArguQuest** ✍️ | Deutsch: Thesen, Argumente, Zitiertechnik | `/deutsch/` |
 | **TermQuest II** 📈 | Mathe 8b: Selbstdiagnosebogen „Terme II und (lineare) Funktionen“ | `/funktionen/` |
 | **ChemQuest** 🧪 | Chemie 8: Checkliste zur 1. Klassenarbeit | `/chemie/` |
+| **FrancoQuest** 🥐 | Französisch: Bild beschreiben, Verneinung, passé composé + imparfait | `/franzoesisch/` |
 
 # TermQuest 🧮 – Terme II
 
@@ -155,6 +156,26 @@ Zur **Checkliste zur 1. Klassenarbeit Chemie 8**, ein Thema pro Zeile, Selbstein
 Die Gefahrenpiktogramme sind vereinfacht nachgezeichnet. Die Sicherheitsregeln sind allgemein üblich –
 mit dem Arbeitsblatt „Sicherheitsbestimmungen“ der Schule abgleichen.
 
+# FrancoQuest 🥐 – Bild beschreiben & Vergangenheit
+
+Zur **Französisch-Arbeit** (Themen laut Hausaufgabenheft: Bild beschreiben, Verneinung, passé composé + imparfait)
+und zur Mindmap „Décrire une image“ (Vocabulaire thématique, Buch S. 323):
+
+| # | Thema | Üben |
+|---|---|---|
+| 1 | Le tableau – Wortschatz | Sätze der Mindmap, Nomen mit Artikel, Satzbau |
+| 2 | Où est quoi? | **zufällig erzeugte Bilder**: Position antippen, „Qu'est-ce qu'il y a à gauche ?“, Lückensätze |
+| 3 | Couleurs & ambiance | Farben mit Angleichung, Licht, Stimmung, parce que / parce qu' |
+| 4 | Décrire une image | Aufbau, typische Fehler, freie Bildbeschreibung mit Musterlösung |
+| 5 | La négation | ne … pas/plus/jamais/rien/personne, pas de, Verneinung im passé composé |
+| 6 | Le passé composé | avoir/être, Partizipien, Angleichung (Formen werden aus Verbtabellen erzeugt) |
+| 7 | L'imparfait | Bildung über die nous-Form, être → ét-, -ger/-cer |
+| 8 | Passé composé ou imparfait ? | Lückensätze, Regeln, Signalwörter |
+
+Neu im Kern: Fragetyp `text` (Freitext mit Accent-Tastatur; fehlende Accents gelten als „fast richtig“)
+und 🔊-Knöpfe, die französische Sätze mit französischer Stimme vorlesen (wenn der Browser eine hat).
+Das Gemälde aus dem Buch ist nicht enthalten – geübt wird an selbst erzeugten Emoji-Bildern.
+
 ## Aufbau (alle Apps)
 
 `js/app.js` ist die gemeinsame Lern-App (Navigation, Quiz mit allen Fragetypen, Shop, Chat).
@@ -170,7 +191,7 @@ js/subject-terme.js  Fach-Konfiguration TermQuest
 ```
 
 Fragetypen: Auswahl (`mc`), Zahl (`num`), Term (`term`), Diagramm antippen (`hotspot`),
-Mehrfachauswahl (`multi`), Reihenfolge (`order`), Schreibaufgabe mit Selbstkontrolle (`write`), Schieberegler-Zeichnung (`sliders`).
+Mehrfachauswahl (`multi`), Reihenfolge (`order`), Schreibaufgabe mit Selbstkontrolle (`write`), Schieberegler-Zeichnung (`sliders`), Freitext (`text`).
 Gemeinsam genutzt: `js/glossary.js` (Glossar-Seite für jedes Fach).
 
 ## Aufbau TermQuest
@@ -200,6 +221,7 @@ node tests/bio.test.js          # erzeugt 18.000+ Bio-Aufgaben und prüft sie
 node tests/deutsch.test.js      # prüft jede Zitat-Angabe gegen den Text und erzeugt 19.000+ Deutsch-Aufgaben
 node tests/funktionen.test.js   # erzeugt 16.000+ Aufgaben und rechnet Brüche, Gleichungen, Änderungsraten nach
 node tests/chemie.test.js       # erzeugt 14.000+ Chemie-Aufgaben, prüft Stoffdaten und dass Teilchen sich nie überlappen
+node tests/franzoesisch.test.js # prüft Konjugationen gegen bekannte Formen und erzeugt 13.000+ Französisch-Aufgaben
 # Browser-Test (beide Apps): Server starten, dann
 python3 -m http.server 8765 &
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/
@@ -207,4 +229,5 @@ NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/bio/
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/deutsch/
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/funktionen/
 NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/chemie/
+NODE_PATH=$(npm root -g) node tests/e2e.js http://localhost:8765/franzoesisch/
 ```

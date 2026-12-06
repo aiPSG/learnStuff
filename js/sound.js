@@ -92,15 +92,17 @@
   }
 
   let speakingCb = null;
-  function speak(text, onEnd) {
+  function speak(text, onEnd, lang) {
     if (!('speechSynthesis' in root)) return false;
     stopSpeaking();
-    const u = new SpeechSynthesisUtterance(spokenText(text));
-    u.lang = 'de-DE';
-    u.rate = 0.95;
+    lang = lang || 'de-DE';
+    // Fremdsprachige Sätze (z. B. Französisch) nicht durch die deutsche Mathe-Aufbereitung schicken
+    const u = new SpeechSynthesisUtterance(lang.startsWith('de') ? spokenText(text) : String(text));
+    u.lang = lang;
+    u.rate = lang.startsWith('de') ? 0.95 : 0.85;
     const voices = root.speechSynthesis.getVoices();
-    const de = voices.find((v) => /^de/i.test(v.lang));
-    if (de) u.voice = de;
+    const v = voices.find((x) => x.lang && x.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+    if (v) u.voice = v;
     speakingCb = onEnd || null;
     u.onend = u.onerror = () => { const cb = speakingCb; speakingCb = null; if (cb) cb(); };
     root.speechSynthesis.speak(u);

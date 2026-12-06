@@ -407,6 +407,22 @@
         FX.pop(b);
       }));
       check.addEventListener('click', checkMulti);
+    } else if (q.type === 'text') {
+      // Freie Texteingabe (z. B. Französisch) mit Sonderzeichen-Tasten
+      const keys = q.keys || SUBJ.textKeys || [];
+      ans.innerHTML = `<div class="input-row"><input id="q-input" class="q-input txt" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${SUBJ.lang || 'de'}" placeholder="${q.placeholder || 'Deine Antwort'}" aria-label="Deine Antwort"></div>
+        ${keys.length ? `<div class="keypad" data-silent>${keys.map((k) => `<button class="key" data-k="${k}" aria-label="${k}">${k}</button>`).join('')}<button class="key wide" data-k="back" aria-label="Löschen">⌫</button></div>` : ''}`;
+      const input = document.getElementById('q-input');
+      input.addEventListener('input', () => S.play('key'));
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (!qz.answered) checkText(); } });
+      ans.querySelectorAll('.key').forEach((k) => k.addEventListener('click', () => {
+        const v = k.dataset.k, a = input.selectionStart == null ? input.value.length : input.selectionStart, b = input.selectionEnd == null ? input.value.length : input.selectionEnd;
+        if (v === 'back') { const from = a === b ? Math.max(0, a - 1) : a; input.value = input.value.slice(0, from) + input.value.slice(b); input.setSelectionRange(from, from); }
+        else { input.value = input.value.slice(0, a) + v + input.value.slice(b); input.setSelectionRange(a + v.length, a + v.length); }
+        S.play('key'); FX.pop(k); input.focus();
+      }));
+      check.addEventListener('click', checkText);
+      if (window.matchMedia('(pointer: fine)').matches) input.focus();
     } else if (q.type === 'sliders') {
       // Interaktive Zeichnung: Schieberegler verändern das Bild live (z. B. eine Schmelz-Siedekurve)
       qz.vals = q.sliders.map((sl) => (sl.start != null ? sl.start : sl.min));
@@ -519,6 +535,7 @@
     }
     if (q.type === 'hotspot') return `<b>${q.answerLabel}</b> (grün markiert)`;
     if (q.type === 'multi') return q.correct.map((i) => q.options[i]).join(' · ');
+    if (q.type === 'text') return `<b>${esc(q.answers[0])}</b>${q.answers.length > 1 ? ` <small>(auch richtig: ${q.answers.slice(1).map(esc).join(', ')})</small>` : ''}`;
     if (q.type === 'sliders') return `${q.solutionText || ''}<div class="sl-view">${q.render(q.sliders.map((sl) => sl.answer))}</div>`;
     if (q.type === 'write') return `<ul class="order-solution">${q.models.map((x) => `<li>${x}</li>`).join('')}</ul>`;
     if (q.type === 'order') return `<ol class="order-solution">${q.items.map((x) => `<li>${x}</li>`).join('')}</ol>`;
@@ -582,6 +599,26 @@
     if (!picked.length) { S.play('almost'); feedback('info', '✏️ Wähle mindestens eine Antwort aus.'); return; }
     const ok = picked.length === q.correct.length && q.correct.every((c) => picked.includes(c));
     judge(ok, document.getElementById('q-check'));
+  }
+
+  // Texte vergleichen: Groß/klein, Leerzeichen, Apostroph-Varianten und Satzzeichen am Ende egal – Accents NICHT
+  const normText = (t) => String(t).trim().toLowerCase().replace(/[’`´]/g, "'").replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').replace(/[.!?;,]+$/, '').trim();
+  const stripAccents = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe');
+  function checkText() {
+    const qz = quiz, q = qz.items[qz.idx].q;
+    const input = document.getElementById('q-input');
+    const val = normText(input.value);
+    if (!val) { FX.shake(input); S.play('almost'); feedback('info', '✏️ Gib zuerst eine Antwort ein.'); return; }
+    const answers = q.answers.map(normText);
+    let ok = answers.includes(val);
+    if (!ok && answers.map(stripAccents).includes(stripAccents(val))) {
+      FX.shake(input); S.play('almost');
+      feedback('almost', '👍 <b>Fast!</b> Fast richtig – achte auf die <b>Accents</b> (é, è, à, ç …).');
+      return;
+    }
+    if (!ok && qz.attempts === 0) { judge(false); input.select(); return; }
+    input.disabled = true;
+    finish(ok, false, document.getElementById('q-check'));
   }
 
   const fmtSlider = (v, sl) => M.fmtNum(v).replace('-', '−') + (sl.unit ? ' ' + sl.unit : '');
@@ -978,6 +1015,15 @@
   });
 
   // Für automatische Tests: aktuelle Frage auslesen
+  // 🔊-Knöpfe an fremdsprachigen Beispielen (<button class="say" data-say="…">) lesen in der Fachsprache vor
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.say[data-say]');
+    if (!b) return;
+    e.preventDefault();
+    if (!S.speak(b.dataset.say, null, SUBJ.speechLang || 'de-DE')) toast('Vorlesen geht in diesem Browser leider nicht.');
+    FX.pop(b);
+  });
+
   window.TermQuest = window.LearnApp = { currentQuestion: () => (quiz ? quiz.items[quiz.idx].q : null) };
 
   // ---------- Start ----------

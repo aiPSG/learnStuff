@@ -27,7 +27,7 @@ window.Subject = {
   },
   extraHome: [{ href: '#/p/glossar', label: '📖 Glossar' }],
   pages: { glossar: window.FnTopics.glossaryPage },
-  otherApps: [{ href: '../', label: '🧮 TermQuest (Terme I)' }, { href: '../bio/', label: '🔬 Bio: ZellQuest' }, { href: '../deutsch/', label: '✍️ Deutsch: ArguQuest' }, { href: '../chemie/', label: '🧪 Chemie: ChemQuest' }],
+  otherApps: [{ href: '../', label: '🧮 TermQuest (Terme I)' }, { href: '../bio/', label: '🔬 Bio: ZellQuest' }, { href: '../deutsch/', label: '✍️ Deutsch: ArguQuest' }, { href: '../chemie/', label: '🧪 Chemie: ChemQuest' }, { href: '../franzoesisch/', label: '🥐 Französisch: FrancoQuest' }],
   tutor: {
     faq: window.FnTopics.FAQ,
     tagline: 'Dein KI-Mathe-Tutor – gibt Tipps, aber verrät keine Lösungen, solange du rechnest.',
